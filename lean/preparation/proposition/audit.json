@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首项允许等于一，首项下标换算为 n+1。对正自然数 x 有 x²≥x，所以自然数减法等同通常整数差。",
+      "clause": "rational-reciprocals-eventual-sylvester",
+      "conclusion": "N≤n 时要求 a(n+1)=a(n)^2−a(n)+1。否证需要任意晚的违例，而一次早期违例可以与最终递推并存。",
+      "definitions": "Lean a 0 表示纸面的 a₁。正项倒数在实数算术中计算，HasSum 使用有理值的实嵌入明确表达有理收敛。",
+      "dependencies": "ErGr80 印本第 64 页建立原问，Koizumi 的刊本确认现代形式及仍开放的状态，Cook 提供附加条件的结果。",
+      "hypotheses": "StrictMono 与逐项正性匹配正整数严格递增。相邻增长比趋于一。级数必须实际收敛到某个有理数。",
+      "nonvacuity": "从 2 开始的西尔维斯特数列有 1/aₙ=1/(aₙ−1)−1/(aₙ₊₁−1)，故倒数和为一，并满足增长假设。",
+      "quantifiers": "全称量化整列 a。存在有理值是单列的假设，存在阈值同样在给定 a 之后选择，最后全称量化充分大的下标。",
+      "scope_and_credit": "原问归 Paul Erdős 和 Ronald L. Graham。Koizumi 的等价变换及 Cook 的条件性证明保留各自范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0432df7c43979b7469cac34a7f3a2f3b594eb17b6391d30ceed92478178f33c6",
+  "repository": "lean4human/L4H-20261214-163314-BEB3-ErdosGrahamRationalReciprocalSumsForceSylvesterRecurrence",
+  "reviewer_operation": "site-review-paM29SJFf0NIOlBkd4xK67UDS6o-xK3w7VEhCOmLBrE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "把印本第 64 页的语句先写成增长假设下非最终递推则倒数和无理，再取逆否。级数收敛可由尾部至少成倍增长推出。冻结 P 精确表达逆否重述，¬P 则给出满足原假设且任意晚仍违反递推的数列。",
+  "source_digest": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f",
+  "target_id": "proposition"
+}
