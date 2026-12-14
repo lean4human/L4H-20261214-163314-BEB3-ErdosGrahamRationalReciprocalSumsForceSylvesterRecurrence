@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7b5e31a293513073d8663d4b945214a00e61c2dbce1ab9d879eef8d02a1a24f1",
-      "source": {
-        "revision": "06163b4885b4588b25611397c6a4e9ca9e84d917",
-        "path": "README.md",
-        "sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Old and New Problems and Results in Combinatorial Number Theory, Monographie 28, 1980, section 7, Irrationality and Transcendence, printed page 64 (PDF page 60), unnumbered question beginning “Is it true that if”. Erdős Problem 243.",
-        "prior_credit": "Erdős and Straus proved an LCM criterion. Duverney proved a case with convergent growth deviations. Koizumi proved an equivalent pseudo-greedy formulation and gave finite computational evidence. Will Cook reported additional conditional rigidity results with Lean declarations for the integer-state arguments. The Formal Conjectures authors recorded an open Lean statement."
-      },
       "reading": {
         "en": {
           "statement": "Must every sequence satisfying the assumptions below eventually follow the Sylvester recurrence? Equivalently, must there be an index $N\\ge 1$ such that for every $n\\ge N$ the equality\n$$a_{n+1}=a_n^2-a_n+1$$\nholds?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于最终满足西尔维斯特递推的问题",
           "value": "这个目标把有理倒数和、相邻项的渐近平方增长与最终精确递推放在同一个命题中。证明或反例都能回答原问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a₁=1 合法。纸面阈值从 1 起算，Lean 阈值从 0 起算，正项使分母和自然数差有通常数学语义。",
+        "correspondence": {
+          "conclusion": "对固定数列存在一个阈值，达到阈值的每个下标都满足相邻项的精确西尔维斯特递推。",
+          "correspondence": "增长和严格递增保证倒数级数收敛。故原问的无理性除非递推表述与有理性蕴含递推等价。",
+          "definitions": "将纸面的 a₁ 对到 Lean 的 a 0。Tendsto 取实数值，HasSum 要求级数收敛到某个有理数的实数像。",
+          "hypotheses": "整数数列正且严格递增，后项除以前项平方趋于一，倒数级数的和为有理数。",
+          "reviewer": "site-review-paM29SJFf0NIOlBkd4xK67UDS6o-xK3w7VEhCOmLBrE",
+          "scope": "录入印本的最终递推问，现代编号 243。书中同页的 Stolarsky 和 Fibonacci 问题各有自己的对象。",
+          "source_statement": "1980 年书第 64 页问平方增长比趋 1 时，除非最终满足给定递推，倒数和是否一定无理。"
+        },
+        "dependencies": "依赖正整数序列、实数极限与 HasSum、有理嵌入和自然数算术。固定上游用最终量词表达相同尾部。",
+        "domains": "a 是 ℕ→ℕ 的正整数列。增长比和倒数和在实数中计算。q 为有理数。",
+        "evidence": {
+          "audit_sha256": "f26cbd22ec5a2397dbef73bd742dfd42c8a8931779fc150525d20221969eee4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0432df7c43979b7469cac34a7f3a2f3b594eb17b6391d30ceed92478178f33c6"
+        },
+        "nonvacuity": "2,3,7,43,… 的倒数和由望远镜求和得 1，并满足正性、严格递增和增长比假设。",
+        "preparer": "site-publication-06163b4885b4588b25611397c6a4e9ca9e84d917",
+        "reviewer": "site-review-paM29SJFf0NIOlBkd4xK67UDS6o-xK3w7VEhCOmLBrE",
+        "source_sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f",
+        "target_digest": "7b5e31a293513073d8663d4b945214a00e61c2dbce1ab9d879eef8d02a1a24f1"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and New Problems and Results in Combinatorial Number Theory, Monographie 28, 1980, section 7, Irrationality and Transcendence, printed page 64 (PDF page 60), unnumbered question beginning “Is it true that if”. Erdős Problem 243.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Straus proved an LCM criterion. Duverney proved a case with convergent growth deviations. Koizumi proved an equivalent pseudo-greedy formulation and gave finite computational evidence. Will Cook reported additional conditional rigidity results with Lean declarations for the integer-state arguments. The Formal Conjectures authors recorded an open Lean statement.",
+        "revision": "06163b4885b4588b25611397c6a4e9ca9e84d917",
+        "sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f"
+      },
+      "state": "ready",
+      "target_digest": "7b5e31a293513073d8663d4b945214a00e61c2dbce1ab9d879eef8d02a1a24f1"
     }
   }
 }
