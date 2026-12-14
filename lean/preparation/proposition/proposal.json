@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "满足下列条件的数列是否都最终服从西尔维斯特递推？也就是说，是否一定存在下标 $N\\ge 1$，使得对每个 $n\\ge N$ 都有\n$$a_{n+1}=a_n^2-a_n+1$$\n成立？\n\n## 中文假设\n\n设 $1\\le a_1<a_2<\\cdots$ 是整数数列，且\n$$\\lim_{n\\to\\infty}\\frac{a_{n+1}}{a_n^2}=1$$。\n假设倒数级数收敛到一个有理数，即 $\\sum_{n=1}^{\\infty}1/a_n\\in\\mathbb{Q}$。",
+      "id": "rational-reciprocals-eventual-sylvester",
+      "lean_fragment": "  ∀ (a : ℕ → ℕ), StrictMono a →\n    (∀ n : ℕ, 0 < a n) →\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ) ^ 2)\n      Filter.atTop (𝓝 (1 : ℝ)) →\n    (∃ q : ℚ, HasSum (fun n : ℕ => (1 : ℝ) / (a n : ℝ)) (q : ℝ)) →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      a (n + 1) = a n ^ 2 - a n + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06163b4885b4588b25611397c6a4e9ca9e84d917",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over positive strictly increasing sequences and expresses rationality by convergence to a rational value. The recurrence threshold can depend on the sequence.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 book. Junnosuke Koizumi established an equivalent gap formulation. Will Cook gave conditional rigidity results.",
+      "motivation": "Quadratic denominator growth can coexist with a rational reciprocal sum, as in a Sylvester tail. The question asks whether rationality forces that exact eventual pattern.",
+      "statement": "Must every sequence satisfying the assumptions below eventually follow the Sylvester recurrence? Equivalently, must there be an index $N\\ge 1$ such that for every $n\\ge N$ the equality\n$$a_{n+1}=a_n^2-a_n+1$$\nholds?",
+      "title": "Erdős–Graham question on the eventual Sylvester recurrence"
+    },
+    "zh": {
+      "contribution": "冻结命题用实数收敛到某个有理值刻画有理倒数和，并让最终递推的阈值依赖于给定数列。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在 1980 年原书中提问。Junnosuke Koizumi 证明了等价的伪贪婪间隙表述，Will Cook 提出带额外条件的刚性结果。",
+      "motivation": "倒数和为有理数可以与渐近平方增长并存，西尔维斯特数列就是一例。原问要求判断这种情况下是否必然出现最终精确递推。",
+      "statement": "满足下列条件的数列是否都最终服从西尔维斯特递推？也就是说，是否一定存在下标 $N\\ge 1$，使得对每个 $n\\ge N$ 都有\n$$a_{n+1}=a_n^2-a_n+1$$\n成立？",
+      "title": "埃尔德什与格雷厄姆关于最终满足西尔维斯特递推的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-163314-BEB3-ErdosGrahamRationalReciprocalSumsForceSylvesterRecurrence",
+  "review_scope": {
+    "boundary_cases": "a₁=1 合法。纸面阈值从 1 起算，Lean 阈值从 0 起算，正项使分母和自然数差有通常数学语义。",
+    "correspondence": {
+      "conclusion": "对固定数列存在一个阈值，达到阈值的每个下标都满足相邻项的精确西尔维斯特递推。",
+      "correspondence": "增长和严格递增保证倒数级数收敛。故原问的无理性除非递推表述与有理性蕴含递推等价。",
+      "definitions": "将纸面的 a₁ 对到 Lean 的 a 0。Tendsto 取实数值，HasSum 要求级数收敛到某个有理数的实数像。",
+      "hypotheses": "整数数列正且严格递增，后项除以前项平方趋于一，倒数级数的和为有理数。",
+      "reviewer": "site-review-paM29SJFf0NIOlBkd4xK67UDS6o-xK3w7VEhCOmLBrE",
+      "scope": "录入印本的最终递推问，现代编号 243。书中同页的 Stolarsky 和 Fibonacci 问题各有自己的对象。",
+      "source_statement": "1980 年书第 64 页问平方增长比趋 1 时，除非最终满足给定递推，倒数和是否一定无理。"
+    },
+    "dependencies": "依赖正整数序列、实数极限与 HasSum、有理嵌入和自然数算术。固定上游用最终量词表达相同尾部。",
+    "domains": "a 是 ℕ→ℕ 的正整数列。增长比和倒数和在实数中计算。q 为有理数。",
+    "nonvacuity": "2,3,7,43,… 的倒数和由望远镜求和得 1，并满足正性、严格递增和增长比假设。",
+    "preparer": "site-publication-06163b4885b4588b25611397c6a4e9ca9e84d917",
+    "reviewer": "site-review-paM29SJFf0NIOlBkd4xK67UDS6o-xK3w7VEhCOmLBrE",
+    "source_sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f",
+    "target_digest": "7b5e31a293513073d8663d4b945214a00e61c2dbce1ab9d879eef8d02a1a24f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Old and New Problems and Results in Combinatorial Number Theory, Monographie 28, 1980, section 7, Irrationality and Transcendence, printed page 64 (PDF page 60), unnumbered question beginning “Is it true that if”. Erdős Problem 243.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Straus proved an LCM criterion. Duverney proved a case with convergent growth deviations. Koizumi proved an equivalent pseudo-greedy formulation and gave finite computational evidence. Will Cook reported additional conditional rigidity results with Lean declarations for the integer-state arguments. The Formal Conjectures authors recorded an open Lean statement.",
+    "revision": "06163b4885b4588b25611397c6a4e9ca9e84d917",
+    "sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f"
+  },
+  "source_digest": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f",
+  "sources": {
+    "README.md": {
+      "sha256": "6c8b7d80fcf7593bdbfe2d21b273293049a4f1d78dfc63aeb37d550800e3d40f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Topology\n\n/-- Erdős Problem 243, with Lean index zero corresponding to the first term. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a : ℕ → ℕ), StrictMono a →\n    (∀ n : ℕ, 0 < a n) →\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ) ^ 2)\n      Filter.atTop (𝓝 (1 : ℝ)) →\n    (∃ q : ℚ, HasSum (fun n : ℕ => (1 : ℝ) / (a n : ℝ)) (q : ℝ)) →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      a (n + 1) = a n ^ 2 - a n + 1\n",
+    "state": "preparing",
+    "target_digest": "7b5e31a293513073d8663d4b945214a00e61c2dbce1ab9d879eef8d02a1a24f1"
+  },
+  "target_id": "proposition"
+}
